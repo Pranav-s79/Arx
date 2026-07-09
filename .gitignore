@@ -1,0 +1,8 @@
+# atlas/ is its own git repository (github.com/Pranav-s79/Atlas).
+# The Arx root repo tracks ecosystem docs and blueprints only.
+atlas/
+
+# Local scratch
+*.local.md
+.DS_Store
+Thumbs.db
