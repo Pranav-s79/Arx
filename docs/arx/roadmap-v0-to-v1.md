@@ -1,6 +1,6 @@
 # Arx roadmap: control repository to evidence-backed modules
 
-Date: 2026-07-12
+Date: 2026-07-13
 
 This file is the ecosystem sequence. ATLAS owns its product roadmap and
 release process in its own repository. The old v0.3-v1 sprint sequence is
@@ -56,6 +56,9 @@ cloud services, and duplicated ATLAS logic.
 If artifact version discrimination or ownership remains unresolved, this
 milestone is skipped and fixtures remain in ATLAS.
 
+The 2026-07-13 [formal assessment](agentlab-readiness-assessment.md) is
+**NO-GO**, so this milestone is currently skipped.
+
 ## Milestone 4 — next-module gates
 
 Produce separate evidence-backed decisions; do not implement the modules:
@@ -67,6 +70,12 @@ Produce separate evidence-backed decisions; do not implement the modules:
 3. **Context Graph:** require stable released ATLAS behavior and repeated real
    Dossier misses. Consider a small, honestly named internal index before any
    separate graph module, and only if deterministic replay proves the need.
+
+The formal plans are [Vigil](vigil-readiness.md),
+[Memory Firewall](memory-firewall-readiness.md), and
+[Context Graph](context-graph-readiness.md). Their shared order and independent
+exit gates are recorded in the
+[next-module sequence](next-module-sequence.md).
 
 ## Evidence-backed default sequence
 

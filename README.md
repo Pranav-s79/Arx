@@ -84,6 +84,10 @@ projects. Those claims require labeled, non-synthetic usage evidence.
 - [Readiness matrix](docs/arx/module-readiness.md)
 - [AgentLab readiness assessment](docs/arx/agentlab-readiness-assessment.md)
 - [Agent validation research](docs/research/agent-validation-landscape.md)
+- [Vigil readiness](docs/arx/vigil-readiness.md)
+- [Memory Firewall readiness](docs/arx/memory-firewall-readiness.md)
+- [Context Graph readiness](docs/arx/context-graph-readiness.md)
+- [Next-module sequence](docs/arx/next-module-sequence.md)
 - [Architecture reconciliation record](docs/arx/architecture-reconciliation.md)
 - [Roadmap](docs/arx/roadmap-v0-to-v1.md)
 
