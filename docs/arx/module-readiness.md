@@ -1,6 +1,6 @@
 # Arx module readiness matrix
 
-Date: 2026-07-12
+Date: 2026-07-13
 
 This matrix records current evidence, not aspiration. `NO-GO` means the
 named implementation step must not begin; it does not discard the design.
@@ -10,7 +10,7 @@ The ATLAS synthetic corpus is mechanical test input only.
 
 | Future module | Current decision | Smallest valid next step |
 |---|---|---|
-| AgentLab | **NO-GO pending the formal Milestone 2 assessment** | Resolve contract version discrimination and prove a separate black-box owner reduces coupling |
+| AgentLab | **NO-GO (formal assessment, 2026-07-13)** | Resolve contract version discrimination and prove a separate black-box owner reduces coupling |
 | Vigil | **NO-GO for a standalone module** | Collect at least 20 real ATLAS sessions and record unmet objective queries |
 | Memory Firewall | **NO-GO** | Collect real session history; correct rule inputs; perform read-only recurrence analysis |
 | Context Graph | **NO-GO** | Record repeated real Dossier misses before considering even a small internal index |
@@ -37,11 +37,13 @@ The ATLAS synthetic corpus is mechanical test input only.
 - **Only real usage can prove:** adoption, field reliability, usefulness to
   other modules, or product demand. Real usage is not required to test the
   narrow mechanics, but it cannot be claimed from this corpus.
-- **Smallest next valid step:** complete
-  `agentlab-readiness-assessment.md`; if its contract and ownership gates are
-  not closed, leave fixtures in ATLAS.
-- **Status:** **NO-GO until that assessment produces an approved GO or
-  CONDITIONAL GO.**
+- **Smallest next valid step:** keep fixtures in ATLAS, resolve artifact
+  discrimination through separately justified provider changes, and reassess
+  only after a second implemented consumer or provider demonstrates a real
+  cross-repository compatibility need.
+- **Status:** **NO-GO.** The formal
+  [AgentLab readiness assessment](agentlab-readiness-assessment.md) found the
+  contract, ownership, and separation preconditions unmet.
 
 ## Vigil
 
