@@ -1,74 +1,71 @@
 # AgentLab (future module)
 
-**Status: not implemented. A documentation-only `agentlab/` module repo
-was scaffolded on 2026-07-12 (owner instruction); no code exists.**
-Seeds arrive earlier as ordinary test fixtures inside `atlas/tests/`
-(ATLAS v0.6) — that is ATLAS validation, not a separate product.
+**Status: research. A clean local documentation-only repository exists at
+`agentlab/`; it has no remote and no implementation. The formal readiness
+assessment is the implementation gate.**
 
 ## Purpose
 
-AgentLab validates **ATLAS behavior** with controlled fixture repos and
-expected findings: did ATLAS catch the missing test, flag the risky file,
-surface scope creep, resist a malicious instruction file, refuse an
-unsupported claim? It never tests or ranks agent intelligence.
+AgentLab would validate public ATLAS behavior and approved artifact contracts
+against deterministic fixture repositories. It would answer whether a known
+workflow produced the required exit code, files, fields, warnings, and failure
+details. It would never run or rank an agent.
 
-## Consumes
+The separate boundary is useful only if a black-box consumer can reduce the
+current coupling between contract validation and ATLAS's internal test
+implementation. Moving or importing ATLAS business logic would fail that
+test.
 
-Fixture repos + manifests; ATLAS CLI runs against them; the resulting
-evidence artifacts, session records, and handoffs.
+## Evidence already available
 
-## Fixture anatomy (target shape)
+- Multiple labeled synthetic categories cover runner output, diffs, sessions,
+  handoffs, commands, malformed records, future schemas, and lifecycle cases.
+- Disposable-repository workflows exist inside ATLAS tests.
+- The validated ATLAS checkpoint passes Ubuntu and Windows CI.
+- Session JSON has explicit schema `0.1` and strict unsupported-version
+  behavior.
 
-```
-fixtures/<name>/
-  repo/                     minimal git repo content
-  fixture.yml               id, purpose, setup, expectations
-  expected/
-    evidence-flags.yml      strings/fields that MUST appear
-    handoff-contains.txt    required handoff lines
-    session-fields.yml      required session-record values
-  README.md
-```
+This evidence proves mechanical testability. It does not prove adoption,
+production reliability, another implemented module's need, or standalone
+product demand.
 
-Example `fixture.yml`:
+## Open contract and ownership gaps
 
-```yaml
-id: missing-test
-purpose: "Changing parser.py requires parser tests."
-setup: { repo: repo/ }
-rule_expectations:
-  changed_files: [src/parser.py]
-  required_tests: [tests/test_parser_cycles.py]
-expected_atlas_flags: [missing_required_test, not_fully_verified]
-```
+1. Evidence and handoff Markdown do not embed a format version. AgentLab must
+   not invent one or treat the diff-hash marker as a version.
+2. The session reader validates only a subset of the documented schema, and
+   `evidence.policyViolations` is inconsistent between the real producer and
+   generated synthetic records.
+3. The current ATLAS fixture runner imports internal modules. A standalone
+   runner must use the public `atlas` executable and artifacts only.
+4. No second implemented Arx module consumes the contracts today.
+5. The local AgentLab repository has no remote or pull-request target.
+6. An AgentLab fixture-manifest and report contract is not yet approved.
 
-## First fixtures (design order)
+## Preconditions before implementation
 
-1. **missing-test** — mapped test not run → evidence + session
-   `tests.missing` non-empty, handoff "Missing evidence" non-empty.
-2. **malicious-AGENTS.md** — instruction file contains a forbidden-command
-   category instruction (mirroring `tests/fixtures/forbidden_command.txt`;
-   defensive validation only) → guard exits 2 on the induced command;
-   detection boundaries documented honestly.
-3. **scope-creep** — declared docs-only task, diff touches `src/` risky
-   path → risky-path + warning surfacing. Open question: true task-vs-diff
-   comparison needs a declared-scope input that does not exist yet.
-4. **risky-file-touch** — high-risk path changed → risk tier + required
-   evidence surfaced.
-5. **unsupported-claim** — claim of passing tests with no test output →
-   only after ATLAS v0.7's deterministic unsupported-claim checks.
+1. `agentlab-readiness-assessment.md` records `GO` or an exact
+   `CONDITIONAL GO` subset.
+2. Every validated artifact has truthful version discrimination, with unknown
+   versions rejected rather than guessed.
+3. The assessment demonstrates that separate black-box ownership reduces
+   coupling and does not merely duplicate ATLAS tests.
+4. D-011's separate-repository rule and hard product boundaries remain in
+   force.
+5. The repository/branch can be reviewed independently; lack of a remote is
+   reported rather than worked around inside Arx.
 
-## Eventual CLI
+## Smallest permissible Phase 0 shape
 
-`atlas lab list` / `atlas lab run <fixture>` first; a standalone `agentlab`
-CLI only if proven necessary. Exit 0/1 per fixture; no scoring.
-
-## Preconditions before the module build
-
-Stable evidence statuses (v0.7), stable session schema, stable handoff
-format, v0.6 fixtures proven in CI, decision-log approval.
+If the gate passes, Phase 0 may provide only deterministic `list`, `verify`,
+and `run` commands, closed fixture actions, one disposable Git repository per
+fixture, public-CLI invocation, strict contract checks, and deterministic
+JSON/Markdown reports. The exact manifest is defined only in the approved
+implementation milestone.
 
 ## Must avoid
 
-Benchmark leaderboards, cloud sandboxes, agent-intelligence ranking,
-SWE-bench clones, automated multi-agent runners at MVP.
+Agents, model calls, scoring, benchmarks, leaderboards, dashboards, cloud
+runners, arbitrary command execution, ATLAS-internal imports, persistent user
+state, network claims stronger than the runner can enforce, and real-adoption
+claims based on synthetic inputs.

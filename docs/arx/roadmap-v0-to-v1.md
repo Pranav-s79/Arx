@@ -1,80 +1,83 @@
-# Arx roadmap: v0 → v1
+# Arx roadmap: control repository to evidence-backed modules
 
-Ordered build plan for the whole ecosystem. Only ATLAS is implemented; each
-phase starts only when the one before is proven with real checks, not just
-written. `atlas/ROADMAP.md` remains the product repo's own view; this file
-is the ecosystem view and takes precedence on sequencing.
+Date: 2026-07-12
 
-## Done
+This file is the ecosystem sequence. ATLAS owns its product roadmap and
+release process in its own repository. The old v0.3-v1 sprint sequence is
+preserved in Git history and `blueprints/`; it is not current status.
 
-- **ATLAS v0** — base-only scaffold: copy-only install, Claude+Codex from
-  one source, deterministic guard, token-budget checker, summarizers,
-  evidence gate, `atlas verify`.
-- **ATLAS v0.1** — hardening: CI (Windows+Ubuntu), backup-path test,
-  public-repo dogfood, richer audit, repo hygiene.
-- **ATLAS v0.2** — rules/evidence core: governance files + yaml-lite parser,
-  `atlas doctor`, `atlas context` (Dossier), `atlas evidence` (+ diff-hash
-  staleness), guard `--require-evidence`.
+## Current baseline
 
-## Phase A — ATLAS v0.3: continuity core (in progress)
+- ATLAS is implemented at `1.0.0rc2`, independently versioned, and
+  release/publishing pending.
+- ATLAS already provides the native task lifecycle, evidence, checkpoints,
+  handoffs, schema-0.1 sessions, and bounded session inspection.
+- The ATLAS synthetic corpus and Windows/Ubuntu CI provide strong mechanical
+  regression evidence. They provide no adoption or field-history evidence.
+- Arx is becoming the authoritative documentation-first control repository.
+- AgentLab, Vigil, Memory Firewall, and Context Graph have documentation-only
+  local repositories, no remotes, and no runtime implementation.
 
-Derived session records (`.atlas/sessions/*.json`, schema 0.1), `atlas
-handoff` → `.atlas/handoff/latest.md`, Dossier embeds latest handoff +
-doneDefinition + excluded-context, continuity docs/tests. No hooks.
-**Acceptance**: a fresh agent reads the Dossier (with embedded handoff) and
-knows what happened, what is missing, and what to do next — proven by a
-cold-start test.
+ATLAS deployment, tagging, PyPI publication, and additional release polishing
+are not roadmap work here.
 
-## Phase B — ATLAS v0.4: maintenance and hygiene
+## Milestone 1 — Arx control repository foundation
 
-Doctor improvements, schema validation for session/handoff artifacts,
-clearer errors, Windows-path robustness, CI matrix breadth, skill/docs
-consistency checks, `atlas update` reconciliation only if it fits the copy
-model cleanly. **Acceptance**: ATLAS is easier to update and harder to break.
+1. Preserve imported architecture source before normalization.
+2. Publish a user-facing ecosystem README and Mermaid map.
+3. Reconcile tested ATLAS behavior with locked decisions and historical docs.
+4. Establish the small module registry and readiness matrix.
+5. Keep all module runtime code outside Arx.
 
-## Phase C — ATLAS v0.5: Codex portability
+**Exit gate:** links and registry validate; module status is consistent; no
+nested repository content is tracked; a focused branch is pushed and has a
+reviewable PR base.
 
-Codex workflow docs, doctor agent-awareness (e.g. `--agents claude,codex`),
-Codex Dossier kickoff prompt, trust-mode limitation docs, proof that
-evidence/handoff output is identical after Codex work. Built against stable
-surfaces (AGENTS.md, config, git, artifacts) — never a specific model name.
-**Acceptance**: Claude→Codex switch requires no manual re-explanation.
+## Milestone 2 — AgentLab readiness assessment
 
-## Phase D — ATLAS v0.6: validation fixtures (AgentLab seed)
+Evaluate, without product code:
 
-Minimal fixtures inside `atlas/tests/` (no agentlab/ folder): missing-test,
-scope-creep, risky-file, malicious-instruction-file, unsupported-claim (if
-deterministic). **Acceptance**: ATLAS behavior is validated against expected
-findings deterministically.
+- deterministic fixture breadth and cross-platform results;
+- stability and version discrimination of every consumed artifact;
+- whether black-box validation has outgrown ATLAS-specific ownership;
+- whether a separate repository reduces coupling;
+- exact Phase 0 boundaries and stop conditions.
 
-## Phase E — ATLAS v0.7: evidence auditor hardening
+The only valid decisions are `GO`, `CONDITIONAL GO` with an explicit subset,
+or `NO-GO`. Model time and synthetic corpus size are not reasons to build.
 
-Better required-test detection, changed-file classification, policy-warning
-clarity, deterministic unsupported-claim checks, factual verification
-statuses (verified / partially verified / not verified / missing required
-evidence). No subjective scores. **Acceptance**: evidence reports are
-trustworthy enough to gate real pushes.
+## Milestone 3 — AgentLab Phase 0, only after an approved gate
 
-## Phase F — ATLAS v1.0: stable release
+If approved, AgentLab lives only in its separate repository and validates
+public ATLAS behavior in disposable repositories. It remains deterministic,
+offline-capable, cross-platform, and free of agents, scoring, dashboards,
+cloud services, and duplicated ATLAS logic.
 
-CLI freeze (init/doctor/context/evidence/handoff/sessions + rules check /
-update if clean), complete docs set (install, workflows for both agents,
-Dossier/evidence/handoff/sessions, limitations), examples, all tests green,
-no critical TODOs. **Acceptance**: the 10-point v1 checklist in the
-implementation blueprint passes end-to-end.
+If artifact version discrimination or ownership remains unresolved, this
+milestone is skipped and fixtures remain in ATLAS.
 
-## Phase G+ — future modules (after ATLAS v1, blueprints first)
+## Milestone 4 — next-module gates
 
-| Module | Precondition | MVP shape |
-|--------|--------------|-----------|
-| Vigil | stable schema + 10–20 real sessions | `atlas sessions list/show/timeline`, filters, no scoring |
-| AgentLab | v0.6 fixtures proven | fixture schema + manual runner docs, then `atlas lab run` |
-| Memory Firewall | 20+ sessions | warnings-only scan + Dossier warning injection |
-| Context Graph | docs prove the shape | `.atlas/graph/nodes.yml`/`edges.yml`, Dossier lookup |
-| Arx v1 integration | all above | versioned contracts, end-to-end demo, release checklist |
+Produce separate evidence-backed decisions; do not implement the modules:
 
-## Standing constraints (all phases)
+1. **Vigil:** keep the reader inside ATLAS until at least 20 real sessions and
+   unmet objective queries demonstrate a standalone need.
+2. **Memory Firewall:** require 20+ real sessions, human-confirmed recurrence,
+   exact rule inputs, and a read-only false-positive evaluation.
+3. **Context Graph:** require stable released ATLAS behavior and repeated real
+   Dossier misses. Consider a small, honestly named internal index before any
+   separate graph module, and only if deterministic replay proves the need.
 
-Local-first; no daemon/server/dashboard/vector DB/cloud; no live hook
-telemetry without explicit approval; no subjective scoring; ATLAS stays
-narrow; future modules consume artifacts, never widen ATLAS.
+## Evidence-backed default sequence
+
+1. Establish and publish the Arx control-repository foundation.
+2. Complete the AgentLab assessment; implement only an approved narrow Phase 0.
+3. Collect labeled, non-synthetic ATLAS dogfood sessions from ordinary work.
+4. Reassess standalone Vigil against questions the ATLAS reader cannot answer.
+5. Reassess Memory Firewall after real recurrence and false-positive evidence.
+6. Reassess a context index only after repeated documented Dossier misses.
+7. Consider Context Graph only if the smaller index boundary is insufficient.
+
+Every step uses a fresh branch and coherent PR. No direct or force push to
+`main`; no module implementation is committed to Arx or ATLAS for
+convenience.

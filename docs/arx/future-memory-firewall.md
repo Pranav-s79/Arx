@@ -1,67 +1,61 @@
 # Memory Firewall (future module)
 
-**Status: not implemented. A documentation-only `memory-firewall/`
-module repo was scaffolded on 2026-07-12 (owner instruction); no code exists.**
+**Status: deferred. A clean local documentation-only repository exists at
+`memory-firewall/`; it has no remote and no implementation.**
 
 ## Purpose
 
-Prevent repeated agent mistakes by mining local session history — counting
-and rules over flat JSON, not intelligence. Warns when the same risky file
-keeps failing, the same required test keeps being skipped, the same scope
-pattern recurs, or the same warnings repeat. Warning-only at MVP: blocking
-stays the guard's job.
+Memory Firewall could warn about deterministic, human-confirmed repeated
+failures in a real repository's ATLAS session history. It would count exact
+fields and rules, not infer intent or intelligence. Output would be advisory;
+blocking remains the ATLAS guard's responsibility.
 
-## Consumes
+## Candidate inputs
 
-```
-.atlas/sessions/*.json     schema 0.1+ (validate first)
-.atlas/handoff/*.md
-rules.yml / risk-map.yml / test-map.yml
-docs/arx/decision-log.md
-```
-
-## Writes
-
-```
-.atlas/memory/warnings.md      human-readable warnings
-.atlas/memory/patterns.json    machine form (versioned schema)
-Dossier injection              bounded "Recurring patterns" section (≤8
-                               lines) via atlas context — never a new
-                               agent-facing channel
-handoff "Known risks"          may cite recurring patterns
+```text
+.atlas/sessions/*.json     schema 0.1, validated before use
+rules.yml
+risk-map.yml
+test-map.yml               only through an explicitly specified join
 ```
 
-## Initial detection rules (mechanical conditions over schema-0.1 fields)
+`.atlas/handoff/latest.md` is an overwritten pointer, not historical input.
+Session records are the factual history.
 
-```
-fragile_file:           same changedFiles[].path in >=3 sessions with
-                        evidence.status != "partial"/"verified" in last N
-repeated_missing_test:  same tests.missing entry in >=2 sessions for the
-                        same file pattern -> mark high-priority in Dossier
-risky_no_evidence:      riskTier high touched while tests.status == unknown
-                        -> warn future sessions touching the same path
-repeated_warning:       same evidence.warnings string in >=3 of last 5
-scope_creep_pattern:    needs a declared-scope input that does not exist
-                        yet -> listed as a schema request, not assumed
-```
+## Contract-correct candidate observations
 
-Thresholds (N of last M) configurable in a future `.atlas/memory-firewall
-.yml`; illustrative defaults 3-of-5.
+- A path appears in `changedFiles` across several sessions whose
+  `evidence.status` is `partially_verified`, `not_verified`, or
+  `missing_evidence`.
+- The same normalized `tests.missing` command recurs across sessions.
+- A `high`-risk path recurs when `tests.status` is not `verified`.
+- The same normalized `evidence.warnings` value recurs in a bounded window.
 
-## Eventual CLI
-
-`atlas memory scan | warnings | explain <pattern-id>` inside ATLAS first;
-a standalone `memory-firewall` CLI only after the integrated MVP proves
-value.
+These are hypotheses, not approved warning rules. Schema `0.1` does not pair
+each missing test with one changed file. Any file-to-test claim must define a
+deterministic join to the captured governance map. Scope drift still lacks a
+declared-scope artifact and must not be inferred.
 
 ## Preconditions before any build
 
-20+ real session records; stable schema 0.1 and evidence statuses (v0.7);
-handoff format stable; decision-log approval (schema requests go through
-D-005).
+1. At least 20 schema-valid non-synthetic sessions from ordinary work.
+2. At least two distinct repeated patterns are confirmed by a human as harmful
+   and actionable.
+3. Every rule is written over exact approved fields and stable normalization
+   keys; schema additions follow D-005.
+4. A read-only shadow evaluation records candidate warnings, dispositions,
+   and false-positive risk before any warning is surfaced to an agent.
+5. Output remains bounded and advisory, and a locked decision approves it.
+
+## Evidence boundary
+
+Synthetic histories can prove windowing, thresholds, normalization, schema
+rejection, and deterministic output. They cannot prove real recurrence,
+frequency, harm, actionability, acceptable false-positive rate, or necessity.
+No qualifying real history was found in scope on 2026-07-12.
 
 ## Must avoid
 
-Graph DBs, embeddings, model calls, daemons, autonomous blocking at MVP,
-secret ingestion, global memory across unrelated repos, memory injection
-beyond the bounded Dossier section.
+Model calls, embeddings, graph databases, daemons, autonomous blocking,
+secret ingestion, global cross-repository memory, invented scope fields, and
+new agent-facing channels.

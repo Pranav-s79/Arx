@@ -1,40 +1,46 @@
 # Arx glossary
 
-- **Arx** — the whole ecosystem (this repo root).
-- **ATLAS** — the first/current implemented tool: a lightweight, local-first
-  repo governance compiler + deterministic evidence auditor for Claude Code
-  and Codex. Lives in `atlas/` (its own git repo).
-- **Layer** — an authored set of files (`atlas/layers/base/`) copied verbatim
-  into a target repo by `atlas install`.
-- **Recipe** — a named selection of layers; v0–v0.3 has only `base`.
-- **Guard** — `.atlas/scripts/guard_precommand.py`: deterministic PreToolUse
-  check with three tiers (hard-block / gated / approval-required).
-- **Governance files** — `.atlas/rules.yml` (additive guard patterns,
-  approval actions, doneDefinition), `.atlas/risk-map.yml` (risky path →
-  tier + reason), `.atlas/test-map.yml` (changed path → suggested test).
-- **Evidence artifact** — `.atlas/evidence/evidence-latest.md`: diff summary,
-  test summary, risky paths, suggested tests, warnings, approval checklist,
-  plus a sha256 diff hash the guard uses for staleness checking.
-- **Evidence gate** — the mandatory stop before push/deploy/publish/release;
-  enforced mechanically by the guard (`--allow-gated` / `--require-evidence`).
-- **Dossier** — the context bundle written by `atlas context`
-  (`.atlas/context/atlas-context.md`): smallest sufficient task context.
-  (Unrelated: `atlas/docs/research/atlas-research-dossier.md` is a research
-  document that predates this naming.)
-- **Session record** — `.atlas/sessions/<timestamp>.json`: flat, derived,
-  machine-readable facts about one work session (schema in
-  `data-contracts.md`). Raw factual memory; agents don't read it by default.
-- **Handoff** — `.atlas/handoff/latest.md`: compact, agent-neutral bridge to
-  the next session; the only memory an agent loads by default.
-- **Doctor** — `atlas doctor`: PASS/WARN/FAIL readiness report with a 0–100
-  score (diagnostic only, never blocks).
-- **Vigil** — future objective session/evidence reader. No subjective scores.
-- **AgentLab** — future fixture-based validation suite for ATLAS behavior.
-- **Memory Firewall** — future frequency-based repeated-failure warning layer
-  over session records.
-- **Context Graph / Knowledgebase** — future local node/edge repo memory map
-  feeding the Dossier; docs-only today.
-- **Copy model** — the shipped v0.2 architecture: config authored once in
-  `layers/base/`, copied at install, `rules.yml` consumed live. The
-  compile → `.atlas/generated/` → review/apply pipeline is a documented
-  future design only.
+- **Arx** — the ecosystem and this documentation-first control repository.
+- **Module** — an independently versioned Arx product boundary with its own
+  repository. A documentation-only repository is not an implementation.
+- **ATLAS** — the first implemented module: local-first repository governance,
+  context, evidence, continuity, and bounded session inspection. Version
+  observed here: `1.0.0rc2`, release/publishing pending.
+- **Dossier** — the bounded task-context file written by `atlas context` at
+  `.atlas/context/atlas-context.md`; an ATLAS feature, not a module.
+- **Layer** — an authored set of files under ATLAS `layers/base/`, copied into
+  a target repository by install/init.
+- **Recipe** — a named selection of ATLAS layers; the current product ships
+  the base recipe.
+- **Copy model** — the shipped architecture: project-local files are authored
+  in the ATLAS layer and copied with backups. The historical
+  compile/review/apply pipeline is deferred by D-001.
+- **Guard** — ATLAS's deterministic pre-command/path policy check with
+  hard-blocked, gated, and approval-required behavior.
+- **Governance files** — `rules.yml`, `risk-map.yml`, and `test-map.yml` in an
+  ATLAS-managed repository.
+- **Evidence artifact** — `.atlas/evidence/evidence-latest.md`; factual
+  Markdown with a load-bearing diff-hash marker. The marker proves staleness
+  relative to the visible diff, not truth, review, or a format version.
+- **Evidence gate** — the required stop before push/deploy/publish/release;
+  scripts can validate freshness, but cannot certify human review.
+- **Session record** — append-only `.atlas/sessions/<timestamp>.json`, schema
+  `0.1`. Evidence records omit `recordType`; manual checkpoints use
+  `recordType: "checkpoint"`.
+- **Checkpoint** — an explicitly non-verifying session snapshot whose
+  `evidence.reportPath` is `null` and status is `missing_evidence`.
+- **Handoff** — atomically replaced `.atlas/handoff/latest.md`; compact agent-
+  neutral continuity pointer. History remains in session records.
+- **Synthetic fixture** — labeled, generated or hand-authored test input used
+  for deterministic mechanics. It is never real adoption or field evidence.
+- **Vigil** — deferred standalone objective session-analysis module. Its
+  original Phase 0 reader already ships inside ATLAS.
+- **AgentLab** — research boundary for a possible deterministic black-box
+  fixture runner. No implementation or remote exists yet.
+- **Memory Firewall** — deferred advisory recurrence detector over real
+  session history; no implementation exists.
+- **Context Graph** — deferred separate repository-mapping concept. It is not
+  the Dossier, and no graph/index implementation or approved schema exists.
+- **Readiness gate** — evidence-backed conditions that must pass before a
+  module implementation begins. Synthetic mechanics never substitute for a
+  gate that requires real usage.

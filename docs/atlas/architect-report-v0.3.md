@@ -1,5 +1,10 @@
 # ATLAS v0.3 Architect Report
 
+> **Historical architecture checkpoint.** This report accurately records the
+> 2026-07-09 v0.3 planning decision, but it is not current ATLAS or Arx status.
+> Current ecosystem authority starts at `../../README.md` and
+> `../arx/decision-log.md`; actual tested ATLAS repository behavior wins.
+
 Date: 2026-07-09
 Author: Fable 5 (architect pass — no product code written)
 Scope decisions ratified by the project owner on 2026-07-09:

@@ -1,0 +1,88 @@
+modules:
+  - module_name: ATLAS
+    repository_url: https://github.com/Pranav-s79/Atlas
+    maturity_status: release-pending
+    implementation_status: implemented; public release and package publication pending
+    current_version: 1.0.0rc2
+    required_preconditions: []
+    artifact_contracts:
+      consumes:
+        - Git repository state
+        - rules.yml
+        - risk-map.yml
+        - test-map.yml
+      produces:
+        - session record schema 0.1
+        - evidence Markdown format (not self-versioned)
+        - handoff Markdown format (not self-versioned)
+        - Dossier Markdown format (not self-versioned)
+
+  - module_name: AgentLab
+    repository_url: null
+    maturity_status: research
+    implementation_status: documentation-only local repository; no remote
+    current_version: null
+    required_preconditions:
+      - Multiple deterministic fixture categories pass on Windows and Linux
+      - Shared artifact contracts have truthful version discrimination and stable consumer semantics
+      - Black-box contract validation has a clear owner outside ATLAS tests
+      - Separation demonstrably reduces coupling rather than adding ceremony
+      - A locked decision approves implementation in the separate repository
+    artifact_contracts:
+      consumes:
+        - ATLAS public CLI behavior
+        - session record schema 0.1
+        - evidence and handoff formats after version discrimination is resolved
+      produces:
+        - fixture manifest contract (not yet defined)
+        - deterministic JSON and Markdown run reports (not yet defined)
+
+  - module_name: Vigil
+    repository_url: null
+    maturity_status: deferred
+    implementation_status: documentation-only local repository; no remote
+    current_version: null
+    required_preconditions:
+      - At least 20 schema-valid non-synthetic sessions from ordinary work
+      - A real objective query not served by atlas sessions list/show/timeline
+      - Evidence that a separate repository reduces coupling
+      - A locked decision approves the standalone split
+    artifact_contracts:
+      consumes:
+        - session record schema 0.1
+      produces:
+        - objective stdout or exported reports (not yet defined)
+
+  - module_name: Memory Firewall
+    repository_url: null
+    maturity_status: deferred
+    implementation_status: documentation-only local repository; no remote
+    current_version: null
+    required_preconditions:
+      - At least 20 schema-valid non-synthetic sessions from ordinary work
+      - Human-confirmed repeated failure patterns exist in those sessions
+      - Every proposed rule is expressible over approved artifact contracts
+      - A read-only shadow evaluation establishes actionability and false-positive risk
+      - A locked decision approves implementation
+    artifact_contracts:
+      consumes:
+        - session record schema 0.1
+        - governance maps where an explicit join is defined
+      produces:
+        - advisory warning contract (not yet defined)
+
+  - module_name: Context Graph
+    repository_url: null
+    maturity_status: deferred
+    implementation_status: documentation-only local repository; no remote
+    current_version: null
+    required_preconditions:
+      - Stable released ATLAS behavior and real artifact history
+      - Repeated documented real Dossier misses of the same causal class
+      - Deterministic replay proves a small index would address those misses
+      - A locked decision approves the exact schema and repository boundary
+    artifact_contracts:
+      consumes:
+        - documented real Dossier miss records (none exist yet)
+      produces:
+        - no approved machine-readable contract

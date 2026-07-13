@@ -1,7 +1,11 @@
 # FABLE LIVE HANDOFF — Arx / ATLAS
 
-Source of truth for resuming this effort cold. Updated after every meaningful
-step. Chat history is NOT required to continue.
+> **Historical record, superseded 2026-07-12.** This file preserves the prior
+> implementation work log and must not be used as current ecosystem status.
+> Current authority lives in the root `README.md`, `docs/arx/modules.yml`,
+> `docs/arx/decision-log.md`, and the readiness documents. Statements below
+> about uncommitted ATLAS work and future v0.x phases are intentionally
+> retained as history.
 
 ---
 

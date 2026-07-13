@@ -1,85 +1,88 @@
 # Arx ecosystem map
 
-Arx is a lightweight, local-first devtool ecosystem for making AI
-coding-agent work safer, cheaper, more context-aware, and easier to verify.
-Only ATLAS is implemented. Every future module is designed around artifacts
-ATLAS creates: ATLAS produces the shared facts; future modules consume them.
+Arx is a local-first ecosystem for making coding-agent work inspectable and
+verifiable. This repository is its documentation-first control plane: it owns
+module boundaries, shared contracts, readiness decisions, and sequence. It
+does not orchestrate modules or contain their runtime code.
 
-## The map
+## Current map
 
-```
-Arx
-│
-├── ATLAS                       # implemented now (atlas/)
-│   ├── Doctor                  # repo readiness report (atlas doctor)
-│   ├── Dossier                 # context bundle (atlas context)
-│   ├── Rules / Guard           # rules.yml consumed live by the guard
-│   ├── Evidence Auditor        # deterministic post-run audit (atlas evidence)
-│   ├── Sessions                # derived flat session records (v0.3)
-│   └── Handoff                 # compact next-agent summary (v0.3)
-│
-├── Vigil                       # future: objective session/evidence reader
-├── AgentLab                    # future: fixture-based validation of ATLAS
-├── Memory Firewall             # future: repeated-failure warnings
-└── Context Graph / Knowledgebase
-                                # future: local repo memory map feeding Dossier
-```
+```mermaid
+flowchart TB
+    Arx["Arx<br/>ecosystem control repository"]
+    Atlas["ATLAS 1.0.0rc2<br/>implemented; release pending"]
+    Doctor["Doctor"]
+    Dossier["Dossier"]
+    Guard["Rules / Guard"]
+    Evidence["Evidence Auditor"]
+    Sessions["Task lifecycle + Sessions"]
+    Handoff["Handoff"]
+    AgentLab["AgentLab<br/>research; gate not passed"]
+    Vigil["Vigil<br/>standalone deferred"]
+    Memory["Memory Firewall<br/>deferred"]
+    Context["Context Graph<br/>deferred"]
 
-Details per module: `module-boundaries.md`. Artifact schemas:
-`data-contracts.md`. Build order: `roadmap-v0-to-v1.md`.
-
-## Core data flow
-
-```
-1. atlas doctor            -> repo readiness gaps
-2. atlas context "task"    -> Dossier (.atlas/context/atlas-context.md)
-3. Claude/Codex works      -> using repo instructions + Dossier
-4. atlas evidence          -> evidence artifact + flat session JSON
-5. atlas handoff           -> .atlas/handoff/latest.md
-6. next agent reads        -> AGENTS.md/CLAUDE.md + Dossier (embeds latest
-                              handoff) + evidence artifact
-7. future modules consume  -> .atlas/sessions/*.json, .atlas/handoff/,
-                              docs/arx/decision-log.md, governance files
+    Arx --> Atlas
+    Atlas --> Doctor
+    Atlas --> Dossier
+    Atlas --> Guard
+    Atlas --> Evidence
+    Atlas --> Sessions
+    Atlas --> Handoff
+    Atlas -. public CLI and artifacts .-> AgentLab
+    Sessions -. real history required .-> Vigil
+    Sessions -. real recurrence required .-> Memory
+    Dossier -. repeated real misses required .-> Context
 ```
 
-## The continuity principle
+Only ATLAS has implementation. Dossier, Doctor, Guard, Evidence Auditor,
+task lifecycle, bounded session inspection, and handoff are ATLAS features,
+not separate modules. ATLAS is independently versioned and is not synonymous
+with Arx.
 
-Claude and Codex must not depend on private chat memory. The continuity
-source of truth is repo-local:
+Documentation-only local repositories exist for AgentLab, Vigil, Memory
+Firewall, and Context Graph. They have no configured remotes and no product
+code. The existence of a repository boundary does not satisfy an
+implementation gate.
 
-```
-git diff + evidence artifact + session record + handoff summary
-+ Dossier + rules/test/risk maps
-```
+## Current data flow
 
-Optimized outcome: a fresh agent opens the repo cold, reads a small Dossier
-with the latest handoff embedded, and continues the work without the user
-re-explaining anything.
-
-## Two memory types
-
-- **Raw factual memory**: `.atlas/sessions/*.json` — machine archive; agents
-  never read it by default; Vigil/Memory Firewall input.
-- **Compact agent memory**: `.atlas/handoff/latest.md` — the only memory an
-  agent loads by default, hard-capped in size.
-
-## What keeps Arx lightweight
-
-Every module obeys the same constraints: local files, git state, YAML/JSON/
-Markdown, deterministic heuristics. No daemon, no server, no dashboard, no
-vector DB, no cloud dependency, no runtime harness, no swarm, no subjective
-scoring. ATLAS stays a narrow governance/evidence tool — the ecosystem grows
-by adding *consumers of its artifacts*, not by widening ATLAS.
-
-## Repo layout (Arx root)
-
-```
-C:\SideProjects\Arx
-├── atlas/            nested git repo — the only implemented tool
-├── blueprints/       sprint blueprints (flat 01-10 for ATLAS v0.3 + designs)
-├── docs/arx/         ecosystem docs (this folder) + FABLE_LIVE_HANDOFF.md
-└── docs/atlas/       ATLAS planning docs (architect report, current state)
+```text
+atlas init / install       -> copied, auditable project-local configuration
+atlas task start           -> active task state + Dossier
+Claude, Codex, or a human  -> works in the repository; ATLAS runs no agent
+atlas evidence             -> evidence Markdown + schema-0.1 session record
+atlas handoff              -> bounded latest handoff or explicit checkpoint
+atlas sessions ...         -> read-only list/show/timeline over session records
+future approved modules    -> consume public CLI behavior and approved contracts
 ```
 
-Note: `Arx/docs/atlas/` (planning) is distinct from `Arx/atlas/docs/atlas/`
-(product docs shipped with the tool). Never merge them.
+The continuity source of truth is repository-local: Git state, governance
+files, the Dossier, evidence, session records, and the latest handoff. Private
+chat history is not a shared artifact.
+
+Session JSON carries schema version `0.1`. Evidence and handoff Markdown do
+not currently embed a format version; consumers must not guess one. See
+[data-contracts.md](data-contracts.md).
+
+## Evidence boundary
+
+The ATLAS fixture corpus is explicitly synthetic. It can validate parsers,
+known failure cases, CLI behavior, and cross-platform determinism. It is not
+real session history and cannot demonstrate adoption, production reliability,
+recurrence frequency, or the need for Vigil, Memory Firewall, or Context
+Graph.
+
+## Repository layout
+
+```text
+Arx/
+├── README.md          public ecosystem entry point
+├── docs/arx/          current ecosystem authority
+├── docs/atlas/        preserved ATLAS architecture/planning history
+└── blueprints/        preserved sprint/design history
+```
+
+The local workspace may also contain `atlas/`, `agentlab/`, `vigil/`,
+`memory-firewall/`, and `context-graph/` as separate ignored Git
+repositories. None is tracked inside the Arx repository.

@@ -1,5 +1,11 @@
 # ARX / ATLAS — Fable Architect Master Prompt
 
+> **Historical planning input, superseded 2026-07-12.** Preserve this file for
+> architectural provenance. Its references to ATLAS as a rules compiler and
+> its proposed compile/apply pipeline do not override tested repository
+> behavior or locked decision D-001. Current ecosystem authority starts at
+> `README.md` and `docs/arx/decision-log.md`.
+
 **Purpose:** Give this file to Fable 5 as the architect/planning model for Arx. Fable should not build product code during the architecture pass. Its job is to inspect the real repo, validate scope, and produce sprint-ready blueprints that cheaper/faster builder models can execute later with minimal judgment calls.
 
 **Current repo root:** `C:\SideProjects\Arx`
@@ -1204,4 +1210,3 @@ QUESTIONS FIRST
 Ask only the minimum high-value clarifying questions needed before you can produce sprint blueprints with no builder judgment calls.
 
 Stop after asking questions.
-

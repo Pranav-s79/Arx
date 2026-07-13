@@ -1,94 +1,115 @@
 # Arx module boundaries
 
-What each module does, what it consumes, what it writes, its eventual CLI,
-its build preconditions, and what it must avoid. Only ATLAS is implemented.
-Future modules get NO implementation folders until their preconditions are
-met and the owner approves a build sprint.
+Arx owns ecosystem policy, contracts, maturity, and build order. Each major
+module owns its runtime and release lifecycle in a separate repository. A
+documentation-only repository may reserve a boundary, but it is not an
+implementation. Only ATLAS is implemented.
 
-## ATLAS (implemented — `atlas/`)
+## Arx control repository
 
-- **Does**: repo instruction management (AGENTS.md/CLAUDE.md + authored
-  `.claude/`/`.codex/` config, copy-only install), live rules consumption
-  (guard), Dossier generation, deterministic evidence audit, derived session
-  records (v0.3), handoff summaries (v0.3), readiness diagnostics.
-- **Consumes**: git state, governance files (`rules.yml`, `risk-map.yml`,
-  `test-map.yml`), repo file tree, piped test output.
-- **Writes**: `.atlas/context/atlas-context.md`, `.atlas/evidence/
-  evidence-latest.md`, `.atlas/sessions/*.json`, `.atlas/handoff/latest.md`,
-  `.atlas/manifest.lock.json`, backups.
-- **CLI**: install | verify | list | audit | doctor | context | evidence |
-  handoff (v0.3) | sessions (v1 window) — never serve/watch/dashboard.
-- **Avoids**: Agent OS scope, running agents, compile pipeline (future
-  design only), subjective scores, telemetry hooks (until explicitly
-  approved, v0.5+ earliest).
+- **Does:** preserves architecture history; records locked decisions,
+  contracts, boundaries, readiness evidence, module status, and sequence.
+- **Writes:** documentation and the small `modules.yml` registry only.
+- **Avoids:** runtime orchestration, shared databases, servers, dashboards,
+  module packages, release automation for child modules, and synthetic
+  adoption claims.
 
-## Dossier (ATLAS feature, not a folder)
+## ATLAS (implemented; release-pending)
 
-- **Does**: smallest sufficient task context; explicit excluded-context
-  notes; embeds latest handoff; surfaces doneDefinition.
-- **Consumes**: repo facts, governance files, latest handoff, git status.
-- **Writes**: single file `.atlas/context/atlas-context.md` (v0.2/v0.3).
-  Multi-file `.atlas/context/latest/` is a v0.4+ design, not current.
-- **Avoids**: LLM-generated relevance, vector DBs, full-repo summarization,
-  persistent memory claims.
+- **Repository:** <https://github.com/Pranav-s79/Atlas>
+- **Version observed:** `1.0.0rc2`.
+- **Does:** copied project-local governance; deterministic guard and evidence
+  audit; Dossier generation; task lifecycle and checkpoints; schema-valid
+  session records; handoffs; read-only session list/show/timeline; readiness,
+  audit, verification, and update reports.
+- **Consumes:** Git state, project files, `rules.yml`, `risk-map.yml`,
+  `test-map.yml`, and bounded test output supplied by the caller.
+- **Writes:** project-local `.atlas/` artifacts, including evidence Markdown,
+  session schema `0.1`, latest handoff, Dossier, task state, locks, and
+  backups.
+- **Avoids:** running agents, subjective scores, telemetry, daemons, servers,
+  dashboards, cloud state, and silent config activation.
+- **Release state:** implementation and release preparation exist; public
+  release, deployment, tagging, and package publication remain pending and
+  are out of scope for the current milestones.
 
-## Vigil (future)
+## Dossier (implemented ATLAS feature, not a module)
 
-- **Does**: objective reading/filtering/timeline of accumulated sessions +
-  evidence. Answers "what happened, what is unverified, what touched risky
-  files". Never scores agent quality.
-- **Consumes**: `.atlas/sessions/*.json` (schema 0.1+), evidence artifacts,
-  handoffs, governance files, git history.
-- **Writes**: reports to stdout / exported Markdown+JSON only.
-- **CLI (eventual)**: starts INSIDE ATLAS as `atlas sessions list|show|
-  timeline`; splits into `vigil` only if usage proves the need.
-- **Preconditions**: stable session schema; 10–20 real session records.
-- **Avoids**: dashboards, live watching, scoring, DBs. See `future-vigil.md`.
+- **Does:** creates bounded task context from repository facts, governance,
+  current Git state, and the latest handoff.
+- **Writes:** `.atlas/context/atlas-context.md`.
+- **Avoids:** session-archive ingestion, LLM relevance selection, graph or
+  vector databases, full-repository summaries, and persistent-memory claims.
 
-## AgentLab (future)
+## AgentLab (research; separate boundary)
 
-- **Does**: fixture repos with expected ATLAS findings; validates ATLAS
-  behavior (not agent intelligence) deterministically.
-- **Consumes**: ATLAS CLI outputs against fixture repos; session/evidence/
-  handoff artifacts.
-- **Writes**: fixture manifests + expected-findings files + run reports.
-- **CLI (eventual)**: `atlas lab list|run <fixture>` first; standalone
-  `agentlab` only later if warranted.
-- **Preconditions**: stable evidence statuses, session schema, handoff
-  format. Seeds live in `atlas/tests/` from v0.6 as ordinary test fixtures.
-- **Avoids**: benchmarks/leaderboards, cloud sandboxes, SWE-bench clones.
-  See `future-agentlab.md`.
+- **Current state:** clean documentation-only local repository; no remote and
+  no implementation.
+- **Proposed role:** deterministic black-box validation of public ATLAS
+  workflows and approved artifact contracts in disposable repositories. It
+  tests product behavior, never agent intelligence.
+- **Would consume:** an explicitly selected ATLAS executable/version and
+  approved session, evidence, handoff, and fixture contracts.
+- **Would write:** deterministic fixture-run reports and no persistent user
+  state.
+- **Preconditions:** multiple fixture categories pass across Windows/Linux;
+  every validated artifact has truthful version discrimination; external
+  contract-test ownership demonstrably reduces coupling; a formal assessment
+  approves a deliberately small subset; D-011's separate-repository boundary
+  is followed.
+- **Avoids:** importing ATLAS internals, duplicating ATLAS business logic,
+  arbitrary agent execution, leaderboards, scoring, cloud sandboxes,
+  dashboards, and claims of real adoption.
 
-## Memory Firewall (future)
+## Vigil (standalone deferred)
 
-- **Does**: frequency/rule-based mining of session history; warns the next
-  session about repeated failures (fragile files, repeatedly-skipped tests,
-  recurring scope creep). Warning-only at MVP — blocking stays the guard's.
-- **Consumes**: `.atlas/sessions/*.json`, handoffs, governance files.
-- **Writes**: `.atlas/memory/warnings.md`, `.atlas/memory/patterns.json`;
-  a bounded warnings section injected into the Dossier.
-- **CLI (eventual)**: `atlas memory scan|warnings|explain <id>`.
-- **Preconditions**: 20+ real session records, stable schema + statuses.
-- **Avoids**: graph DBs, embeddings, autonomous blocking, cross-repo global
-  memory, secret ingestion. See `future-memory-firewall.md`.
+- **Current implemented capability:** ATLAS already owns bounded,
+  schema-validating `sessions list`, `show`, and `timeline`, including
+  objective filters and JSON output.
+- **Potential standalone role:** objective aggregation/export that answers a
+  demonstrated question the ATLAS reader cannot answer.
+- **Preconditions:** at least 20 schema-valid non-synthetic sessions from
+  ordinary work; documented unmet objective queries; evidence that a
+  separate release boundary reduces coupling; explicit decision approval.
+- **Avoids:** duplicating ATLAS readers, scoring, rankings, monitoring,
+  dashboards, databases, cloud state, or loading history into agent context.
 
-## Context Graph / Knowledgebase (future)
+## Memory Firewall (deferred)
 
-- **Does**: local node/edge map of repo memory (files, tests, rules, risks,
-  sessions, decisions) that Dossier and other modules query for smallest-
-  sufficient context.
-- **Now**: exists only as docs (`context-graph-knowledgebase.md`,
-  `decision-log.md`). Machine-readable `.atlas/graph/nodes.yml`/`edges.yml`
-  come only after the docs prove the shape.
-- **Avoids**: Neo4j, vector DBs, hosted DBs, LLM-only extraction.
+- **Potential role:** deterministic, advisory detection of human-confirmed
+  repeated failures in real session history.
+- **Would consume:** schema-0.1 session records and only explicitly defined
+  joins to governance maps. The overwritten latest handoff is not history.
+- **Preconditions:** at least 20 real sessions; demonstrated recurrence and
+  actionability; rules expressed over exact approved fields; a read-only
+  shadow evaluation of false-positive risk; explicit decision approval.
+- **Avoids:** autonomous blocking, model calls, embeddings, graph databases,
+  secret ingestion, daemons, global memory, and invented scope inputs.
+
+## Context Graph / Knowledgebase (deferred)
+
+- **Current reality:** architecture documents, governance files, and artifact
+  contracts exist; no validated context-routing knowledgebase, graph, or
+  index exists.
+- **Potential role:** a future local mapping only if repeated real Dossier
+  misses demonstrate that existing maps and task clarification are
+  insufficient.
+- **Preconditions:** stable released ATLAS behavior; real artifact history;
+  repeated documented misses of the same causal class; deterministic replay;
+  an approved exact schema and boundary.
+- **Avoids:** creating `.atlas/graph/` today, graph/vector databases,
+  embeddings, RAG servers, semantic daemons, cloud memory, or a universal
+  context layer.
 
 ## Cross-module rules
 
-1. Future modules consume ATLAS artifacts; they never reach into ATLAS
-   internals or require ATLAS changes beyond versioned schemas.
-2. New capability starts inside ATLAS's CLI (`atlas sessions`, `atlas lab`,
-   `atlas memory`) and is split out only when proven.
-3. Every shared artifact carries a schema version (`data-contracts.md`);
-   consumers validate before reading.
-4. Anything that would add a daemon/server/dashboard/DB is out, ecosystem-
-   wide, until the owner explicitly reopens that decision.
+1. Runtime code stays in the module's repository; Arx never vendors it.
+2. Consumers use public CLIs or approved artifacts, never another module's
+   private implementation.
+3. Consumers validate explicit versions. Session JSON is `0.1`; evidence and
+   handoff Markdown remain a readiness gap because they are not self-versioned.
+4. Unsupported versions fail clearly; no compatibility guessing or silent
+   fallback is allowed.
+5. Synthetic fixtures prove mechanics only and remain labeled with provenance.
+6. No module adds a daemon, server, dashboard, cloud dependency, subjective
+   score, or global memory without a new locked decision.

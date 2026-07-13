@@ -1,86 +1,56 @@
 # Context Graph / Knowledgebase
 
-**Status: design layer only. No graph database. A documentation-only
-`context-graph/` module repo was scaffolded on 2026-07-12 (owner
-instruction); no implementation exists.**
+**Status: deferred design. A clean local documentation-only repository exists
+at `context-graph/`; it has no remote, graph, index, or implementation.**
 
-## What it is
+## Boundary
 
-The Context Graph is the future local, node-oriented repo memory map that
-lets the Dossier (and later Vigil / Memory Firewall / AgentLab) route agents
-through the smallest sufficient context instead of rescanning everything.
+The proposed Context Graph is long-term repository mapping. The Dossier is a
+bounded, disposable ATLAS output for one task. They are not interchangeable:
 
-It is NOT the Dossier:
-
-```
-Context Graph = stored repo memory/map (long-term)
-Dossier       = task-specific packet compiled from repo + rules +
-                knowledgebase + latest handoff (per-session, disposable)
+```text
+Context Graph = potential stored mapping, only after a proven need
+Dossier       = implemented per-task packet from current repository facts
 ```
 
-## The knowledgebase today (file-backed v0 — already real)
+## What exists today
 
-The lightweight knowledgebase is deliberately just files:
+Arx architecture documents, governance maps, ATLAS session/evidence/handoff
+contracts, and Git repository state exist as flat files. They form available
+project records; they are not a validated context-routing knowledgebase.
+`atlas context` does not currently consume `docs/arx/`, a graph, or a
+repository index.
 
-```
-docs/arx/decision-log.md        locked decisions and rejected scope
-docs/arx/*.md                   ecosystem docs (this folder)
-.atlas/sessions/*.json          session archive (per managed repo, v0.3)
-.atlas/handoff/latest.md        compact continuity memory (v0.3)
-governance files                rules.yml / risk-map.yml / test-map.yml
-```
+No non-synthetic session archive or documented real Dossier miss was found in
+scope on 2026-07-12.
 
-Deliberately NOT built: vector DB, embedding pipeline, RAG server, graph
-database, cloud sync, semantic-search daemon, LLM-only graph extraction.
+## Historical design sketch
 
-## Future machine-readable form (only after docs prove the shape)
+Prior planning proposed file/test/rule/risk/session/decision nodes and
+`requires`, `applies_to`, `produces`, `consumes`, and `supersedes` edges under
+`.atlas/graph/`. That sketch is preserved in the pre-normalization commit and
+nested documentation snapshot. It is not an approved schema or path layout.
 
-```
-.atlas/graph/nodes.yml
-.atlas/graph/edges.yml
-.atlas/graph/index.json
-```
+## Preconditions for even a small internal index
 
-### Node schema draft
+1. Record at least two independent, real Dossier misses of the same causal
+   class. Each record identifies the task/session, needed path or relation,
+   available inputs, expected and actual Dossier output, human-confirmed
+   impact, and why clarification or current governance maps were insufficient.
+2. Deterministic replay proves a file-backed index would surface the required
+   pointer within the Dossier's content cap without reading secrets.
+3. Freshness is tied to deterministic repository state.
+4. A locked decision approves the smallest exact schema.
+5. The helper is named `repo_index`, `context_index`, `kb_index`, or
+   `dossier_index`, never Context Graph.
 
-```yaml
-nodes:
-  - id: file:src/parser.py
-    type: file            # file|test|rule|risk|session|decision|handoff|
-                          # module|command|failure-pattern|future-feature
-    title: src/parser.py
-    risk: medium
-    tags: [parser, core]
-  - id: test:tests/test_parser_cycles.py
-    type: test
-    command: pytest tests/test_parser_cycles.py
-```
+Synthetic repositories can prove mechanics of an already-justified index.
+They cannot supply the real misses that justify one.
 
-### Edge schema draft
+## Additional Context Graph preconditions
 
-```yaml
-edges:
-  - {from: file:src/parser.py, to: test:tests/test_parser_cycles.py,
-     type: requires}
-  - {from: rule:parser-tests-required, to: file:src/parser.py,
-     type: applies_to}
-# edge types: produces|consumes|requires|blocks|warns_about|validates|
-#             feeds|supersedes|related_to
-```
-
-## Future consumers
-
-- **Dossier**: asks the graph for relevant files/tests/rules for a task.
-- **Evidence**: verifies required tests via graph edges (beyond test-map).
-- **Memory Firewall**: attaches failure patterns to nodes.
-- **Vigil**: displays session history grouped by node/file/risk.
-- **AgentLab**: validates graph-driven expectations in fixtures.
-
-## Preconditions to build
-
-1. ATLAS v1 shipped; session/handoff artifacts stable in real use.
-2. The file-backed knowledgebase demonstrably insufficient (documented
-   cases where the Dossier missed context the graph would have supplied).
-3. A decision-log entry approving the build and the exact schema version.
-
-Until then, everything above is a sketch, not a commitment.
+A separate Context Graph requires stable released ATLAS behavior, real
+artifact history, and evidence that the smaller internal index boundary is
+insufficient. Until then, do not create `.atlas/graph/`, node/edge schemas, a
+graph database, embeddings, vector search, RAG, cloud memory, or a universal
+context layer.
