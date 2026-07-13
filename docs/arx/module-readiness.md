@@ -61,7 +61,8 @@ The ATLAS synthetic corpus is mechanical test input only.
   schema stability, and a need for a standalone product.
 - **Smallest next valid step:** collect at least 20 real sessions, then record
   concrete queries that current ATLAS commands cannot serve.
-- **Status:** **NO-GO for standalone Vigil.**
+- **Status:** **NO-GO for standalone Vigil.** See the formal
+  [Vigil readiness plan](vigil-readiness.md).
 
 ## Memory Firewall
 
@@ -79,7 +80,8 @@ The ATLAS synthetic corpus is mechanical test input only.
   false-positive rate, and module necessity.
 - **Smallest next valid step:** after 20+ real sessions, run a read-only
   analysis and have candidate patterns reviewed before defining output.
-- **Status:** **NO-GO.**
+- **Status:** **NO-GO.** See the formal
+  [Memory Firewall readiness plan](memory-firewall-readiness.md).
 
 ## Context Graph
 
@@ -98,4 +100,5 @@ The ATLAS synthetic corpus is mechanical test input only.
 - **Smallest next valid step:** capture at least two independent real misses
   of the same causal class. Only then evaluate a small ATLAS helper named
   `repo_index`, `context_index`, `kb_index`, or `dossier_index`.
-- **Status:** **NO-GO for both Context Graph and an internal index today.**
+- **Status:** **NO-GO for both Context Graph and an internal index today.** See
+  the formal [Context Graph readiness plan](context-graph-readiness.md).
