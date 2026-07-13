@@ -7,3 +7,10 @@
 *.local.md
 .DS_Store
 Thumbs.db
+
+# Future-module folders are their own git repositories (scaffolded 2026-07-12,
+# documentation-only). Anchored like /atlas/ so docs/ stays tracked.
+/vigil/
+/agentlab/
+/memory-firewall/
+/context-graph/
