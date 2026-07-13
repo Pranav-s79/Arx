@@ -20,7 +20,7 @@ modules:
   - module_name: AgentLab
     repository_url: null
     maturity_status: research
-    implementation_status: documentation-only local repository; no remote
+    implementation_status: formal Phase 0 NO-GO; documentation-only local repository; no remote
     current_version: null
     required_preconditions:
       - Multiple deterministic fixture categories pass on Windows and Linux

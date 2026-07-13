@@ -18,7 +18,7 @@ package publication remain pending and are outside the current work.
 | Arx | Control repository foundation | [Pranav-s79/Arx](https://github.com/Pranav-s79/Arx) |
 | ATLAS | Implemented; release/publishing pending | [Pranav-s79/Atlas](https://github.com/Pranav-s79/Atlas) |
 | Dossier | Implemented ATLAS feature, not a module | ATLAS |
-| AgentLab | Research; implementation gate not yet passed | No GitHub repository established |
+| AgentLab | Research; Phase 0 formally NO-GO | No GitHub repository established |
 | Vigil | Deferred; ATLAS already provides bounded session inspection | No GitHub repository established |
 | Memory Firewall | Deferred pending real recurrence evidence | No GitHub repository established |
 | Context Graph | Deferred pending repeated real Dossier misses | No GitHub repository established |
@@ -82,6 +82,8 @@ projects. Those claims require labeled, non-synthetic usage evidence.
 - [Locked decision log](docs/arx/decision-log.md)
 - [Module registry](docs/arx/modules.yml)
 - [Readiness matrix](docs/arx/module-readiness.md)
+- [AgentLab readiness assessment](docs/arx/agentlab-readiness-assessment.md)
+- [Agent validation research](docs/research/agent-validation-landscape.md)
 - [Architecture reconciliation record](docs/arx/architecture-reconciliation.md)
 - [Roadmap](docs/arx/roadmap-v0-to-v1.md)
 
